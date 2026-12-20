@@ -276,7 +276,7 @@ common to black-box scanners generally (ZAP would need scripted authentication,
 configured separately, to get past it — not a limitation of SQL injection detection
 itself).
 
-## 4. Challenge (optional) — Two-factor authentication
+## 4. Challenge (optional , implemented in this project) — Two-factor authentication
 As a senior web developer worked for decade on authentication and commercial software, this was the way we implemented in many projects the Two-factor authentication, i have the word docx where i added screenshots without two factor and also with two factor,
 The secure login now requires both the account password and a six-digit TOTP code
 from an authenticator app. Registration generates a random secret and displays the
