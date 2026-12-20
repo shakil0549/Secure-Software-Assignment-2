@@ -1,0 +1,28 @@
+# Custom Semgrep rule for Assignment #2, Exercise 2 — on top of Semgrep's public
+# PHP / OWASP rule packs (see .github/workflows/static-analysis.yml), this adds a
+# project-specific check for the exact concatenation pattern used in this repo's
+# intentionally vulnerable pages, as a worked example of writing your own rule.
+rules:
+  - id: php-pdo-concatenated-sql
+    languages: [php]
+    severity: ERROR
+    message: >-
+      A PHP variable is concatenated directly into a SQL string passed to
+      PDO::query()/exec(). Use a prepared statement with bound parameters
+      instead (see login_secure.php / search_secure.php for the fixed version).
+    metadata:
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      references:
+        - https://owasp.org/www-project-top-ten/
+    patterns:
+      - pattern-either:
+          - pattern: $PDO->query("..." . $X . "...")
+          - pattern: $PDO->exec("..." . $X . "...")
+          - pattern: |
+              $SQL = "..." . $X . "...";
+              ...
+              $PDO->query($SQL)
+          - pattern: |
+              $SQL = "..." . $X . "...";
+              ...
+              $PDO->exec($SQL)

@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  web:
+    build: ./php-app
+    container_name: ss_a2_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./php-app/public:/var/www/html
+      - ./php-app/src:/var/www/src
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: secure_app
+      DB_USER: appuser
+      DB_PASS: apppass
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: ss_a2_db
+    environment:
+      POSTGRES_DB: secure_app
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppass
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser -d secure_app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
