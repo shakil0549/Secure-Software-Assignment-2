@@ -1,5 +1,5 @@
 # Assignment #2 — Secure Coding and Vulnerability Detection
-**Author(s):** <name(s), student number(s)>
+**Author(s):** Muhammad Shakil, 2026144965>
 **Course:** Secure Software (MEC),  
 **Repository:** https://github.com/shakil0549/Secure-Software-Assignment-2
 
