@@ -1,7 +1,7 @@
 # Assignment #2 — Secure Coding and Vulnerability Detection
 **Author(s):** <name(s), student number(s)>
-**Course:** Secure Software (MEC), José D'Abruzzo Pereira
-**Repository:** https://github.com/joseadp/mec-ss-2026-a2
+**Course:** Secure Software (MEC),  
+**Repository:** https://github.com/shakil0549/Secure-Software-Assignment-2
 
 ## 1. Overview
 The assignment was implemented in **PHP 8.2** (Apache) with a **PostgreSQL** database,
