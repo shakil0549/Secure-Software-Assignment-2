@@ -1,5 +1,5 @@
 # Assignment #2 — Secure Coding and Vulnerability Detection
-**Author(s):** Muhammad Shakil, 2026144965>
+**Group member(s):** Muhammad Shakil (2026144965)
 **Course:** Secure Software (MEC),  
 **Repository:** https://github.com/shakil0549/Secure-Software-Assignment-2
 
@@ -12,6 +12,38 @@ packs; ZAP needs no language-specific setup since it tests over HTTP) and becaus
 prepared-statement API makes the vulnerable-vs-secure contrast in Exercise 1 explicit:
 the *only* difference between each pair of pages is whether user input is concatenated
 into the SQL string or bound as a parameter.
+
+### Requirements
+- Docker Desktop with Docker Compose v2.
+- No local PHP or PostgreSQL installation is needed; both run in containers.
+
+### Development
+The `php-app/public` and `php-app/src` directories are bind-mounted into the web
+container. PHP source changes in these directories are reflected immediately, without
+rebuilding or restarting the container. Changes to the `Dockerfile` or other image
+build configuration require rebuilding.
+
+### Setup and Run
+Run these commands from the repository root:
+
+```bash
+docker compose up --build -d
+docker compose ps
+```
+
+Open the application at [http://localhost:8080](http://localhost:8080). Register an
+account to use the secure login and the authenticated comment/search pages. To view
+container logs, run `docker compose logs -f web db`.
+
+Stop the containers with:
+
+```bash
+docker compose down
+```
+
+This preserves the PostgreSQL data volume. The initialization script runs when the
+database volume is first created; instructions for applying the TOTP schema changes
+to an existing database are in section 2.5.
 
 ## 2. Exercise 1 — Implementation
 
